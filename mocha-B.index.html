@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business & Mocha 🐾</title>
+<style>
+  /* 視覺風格設定 */
+  :root {
+    --bg-color: #f2f2f2; /* 淺灰背景 */
+    --black: #000000;
+    --orange: #FF6B00;
+    --white: #ffffff;
+    --shadow: 6px 6px 0px var(--black); /* 硬陰影效果 */
+  }
+
+  body {
+    /* 大理石紋理背景 (使用透明紋理疊加) */
+    background-color: var(--bg-color);
+    background-image: url('https://www.transparenttextures.com/patterns/white-marble.png');
+    font-family: 'Arial Black', 'Helvetica Neue', sans-serif; /* 粗體無襯線字體 */
+    margin: 0;
+    padding: 20px;
+    padding-bottom: 100px; /* 留空間給底部按鈕 */
+    color: var(--black);
+  }
+
+  /* 六宮格選單佈局 */
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(150px, auto);
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* 卡片共用樣式 (硬陰影 + 極致黑框) */
+  .card {
+    background-color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.1s ease;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0px var(--black);
+  }
+
+  /* 行程卡片 (最大，橫跨兩格) */
+  .schedule-card {
+    grid-column: span 2;
+    background-color: var(--orange);
+    color: var(--white);
+  }
+
+  .schedule-card h2 {
+    margin-top: 0;
+    -webkit-text-stroke: 1px var(--black); /* 文字黑邊效果 */
+  }
+
+  /* 時間軸橫向滑動 */
+  .timeline {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+  }
+  
+  .timeline::-webkit-scrollbar {
+    height: 8px;
+  }
+  .timeline::-webkit-scrollbar-thumb {
+    background: var(--black);
+    border-radius: 4px;
+  }
+
+  .time-item {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+    padding: 10px 15px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  /* 記帳本 & 其他功能 */
+  .calc-card, .revenue-card, .payment-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .big-btn {
+    background: var(--orange);
+    color: var(--white);
+    border: 2px solid var(--black);
+    box-shadow: 3px 3px 0px var(--black);
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* 寵物相框 (右下角) */
+  .pet-frame {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--black);
+  }
+
+  .pet-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 置中長條新增按鈕 */
+  .bottom-add-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 500px;
+    background-color: var(--orange);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px 0;
+    border: 3px solid var(--black);
+    box-shadow: var(--shadow);
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 100;
+  }
+
+  /* 全域懸浮計算機按鈕 */
+  .fab-calc {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 4px 4px 0px var(--black);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 101;
+  }
+
+  /* 勾選清單樣式 */
+  .checkbox-group {
+    text-align: left;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .checkbox-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-container">
+  
+  <!-- 1. 行程卡片 (橫跨兩格) -->
+  <div class="card schedule-card">
+    <h2>📆 行程與出貨進度</h2>
+    <div class="timeline">
+      <div class="time-item">10:00 確認訂單</div>
+      <div class="time-item">13:30 寄出包裹</div>
+      <div class="time-item">16:00 採購新貨</div>
+      <div class="time-item">20:00 結算今日</div>
+    </div>
+  </div>
+
+  <!-- 2. 記帳本 (大按鈕計算機) -->
+  <div class="card calc-card">
+    <h3 style="margin:0;">📝 快速記帳</h3>
+    <button class="big-btn" onclick="alert('開啟大計算機：自動轉換外幣至 HKD + 加算運費！')">輸入成本 🧮</button>
+  </div>
+
+  <!-- 3. 顧客付款狀態 -->
+  <div class="card payment-card">
+    <h3 style="margin:0;">✅ 付款狀態</h3>
+    <div class="checkbox-group">
+      <label><input type="checkbox"> FPS</label>
+      <label><input type="checkbox"> PayMe</label>
+      <label><input type="checkbox"> Alipay</label>
+      <label><input type="checkbox" checked> 已收全款</label>
+    </div>
+  </div>
+
+  <!-- 4. 盈利計算 -->
+  <div class="card revenue-card">
+    <h3 style="margin:0;">💰 本月盈利</h3>
+    <h2 style="color: var(--orange); margin: 10px 0;">$8,540</h2>
+    <p style="margin:0; font-size: 0.8rem;">(收入 - 實際支出)</p>
+  </div>
+
+  <!-- 5. 寵物相框 (輪播 Mocha 照片) -->
+  <div class="card pet-frame" onclick="changeMochaPhoto()">
+    <!-- 這裡放了一張可愛黑貴賓的示意圖，你可以換成 Mocha 的真實照片喔！ -->
+    <img id="mocha-pic" src="https://images.unsplash.com/photo-1587304192667-1eb70f6b4b45?w=500&q=80" alt="Cute Mocha">
+  </div>
+
+</div>
+
+<!-- 底部置中新增按鈕 -->
+<div class="bottom-add-btn">
+  ＋ 新增紀錄
+</div>
+
+<!-- 全域懸浮計算機 -->
+<div class="fab-calc" onclick="alert('快速匯率換算開啟！')">
+  🔢
+</div>
+
+<script>
+  // 簡單的點擊相框換照片功能
+  const mochaPhotos = [
+    "https://images.unsplash.com/photo-1587304192667-1eb70f6b4b45?w=500&q=80",
+    "https://images.unsplash.com/photo-1605634563445-5df18fcde004?w=500&q=80"
+  ];
+  let photoIndex = 0;
+
+  function changeMochaPhoto() {
+    photoIndex = (photoIndex + 1) % mochaPhotos.length;
+    document.getElementById('mocha-pic').src = mochaPhotos[photoIndex];
+  }
+</script>
+
+</body>
+</html>
